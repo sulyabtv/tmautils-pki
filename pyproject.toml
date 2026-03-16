@@ -1,0 +1,42 @@
+[tool.poetry]
+version = "0.2.0"
+requires-poetry = ">=2.0.0,<3.0.0"
+packages = [
+    {include = "tmautils", from = "src"},
+]
+
+[tool.poetry.dependencies]
+python = "^3.13"
+
+[build-system]
+requires = ["poetry-core (>=2.0.0,<3.0.0)"]
+build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "tmautils-pki"
+description = "PKI/certificate utilities for tmautils"
+dynamic = ["version"]
+readme = "README.md"
+license = "MPL-2.0"
+authors = [
+    {name = "Sulyab Thottungal Valapu", email = "sulyabtv@gmail.com"},
+]
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    "tmautils-core (>=0.2.0,<1.0.0)",
+    "cryptography (>=46.0.0,<47.0.0)",
+    "certifi (>=2025.11.12,<2026.0.0)",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest (>=9.0.0,<10.0.0)",
+    "pytest-asyncio (>=1.0.0,<2.0.0)",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "network: marks tests as requiring network access (deselect with '-m \"not network\"')",
+]
